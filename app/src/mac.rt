@@ -1,0 +1,21 @@
+#[inline(always)]
+#[total]
+fn exact(c: i32, a: i32, b: i32) -> i32
+    requires { pos 0 ≤ℤ a }
+    requires { a ≤ℤ pos 255 }
+    requires { pos 0 ≤ℤ b }
+    requires { b ≤ℤ pos 255 }
+    requires { pos 0 ≤ℤ c }
+    requires { c ≤ℤ pos 16777215 }
+    ensures { result ≡ c +ℤ (a *ℤ b) }
+    ensures { pos 0 ≤ℤ result }
+    ensures { result ≤ℤ c +ℤ pos 65025 }
+{
+    c + a * b
+}
+
+#[inline(always)]
+#[total]
+pub fn bounded(c: i32, a: i32, b: i32) -> i32 {
+    exact(c & 16777215, a & 255, b & 255)
+}

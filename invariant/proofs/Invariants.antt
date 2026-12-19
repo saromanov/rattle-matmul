@@ -1,0 +1,21 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.matmul.crate.given use mac-product-given
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌<◌, ◌≤◌
+from RattleIntegers.Integer use ℤ, pos, ◌≤ℤ◌
+from native.List use get_or
+from std.List use List
+
+abbrev pub bound : List ℤ → ℕ → ℕ → Type 0
+bound row k j =
+  (n : ℕ) → n < 256 →
+    (pos 0 ≤ℤ get_or row n (pos 0)) × (get_or row n (pos 0) ≤ℤ pos ((k + 1) * 65025)) × (j ≤ n → get_or row n (pos 0) ≤ℤ pos (k * 65025))
+
+abbrev pub mac-product {𝓁} : mac-product-given {𝓁, _}
+mac-product = record {
+  loop-i = λ now. now.i ≤ 256;
+  loop-k = λ now. bound now.row now.k 0;
+  loop-j = λ now. bound now.row now.k now.j;
+  loop-j-2 = λ now. now.j ≤ 256;
+}

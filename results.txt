@@ -1,0 +1,8 @@
+CPU 0
+random all elements match 272683166966
+max all elements match 1090938470400
+checked Q1 median Q3 (ms) 25.4386 25.6929 25.8972
+wrapping Q1 median Q3 (ms) 1.8497 1.9011 1.9387
+masked_checked Q1 median Q3 (ms) 2.1815 2.2019 2.2926
+masked_wrapping Q1 median Q3 (ms) 2.1728 2.2077 2.2404
+proved Q1 median Q3 (ms) 2.1685 2.2338 2.2878

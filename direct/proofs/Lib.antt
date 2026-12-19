@@ -1,0 +1,6 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use get_or-replicate, get_or-set_same, get_or-set-ne, get_elem?-eq-get_or
+pub ruleset default_tactic = (auto, get_or-replicate, get_or-set_same, get_or-set-ne, get_elem?-eq-get_or)

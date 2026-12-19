@@ -1,0 +1,25 @@
+#[derive(Copy, Clone, Drop)]
+pub struct Byte {
+    pub value: i32,
+    ghost fits: { (pos 0 ≤ℤ value) × (value ≤ℤ pos 255) },
+}
+
+#[total]
+pub fn byte(n: u8) -> Byte {
+    Byte { value: n as i32 }
+}
+
+#[inline(never)]
+#[total]
+pub fn product(a: &[Byte], b: &[Byte], c: &mut [i32]) {
+    if a.len() != 65536 || b.len() != 65536 || c.len() != 65536 { return; }
+    for i in 0..256 {
+        for z in 0..256 { c[i*256+z] = 0; }
+        for k in 0..256 {
+            let x = a[i*256+k].value;
+            for j in 0..256 {
+                c[i*256+j] += x * b[k*256+j].value;
+            }
+        }
+    }
+}

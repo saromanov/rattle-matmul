@@ -1,0 +1,14 @@
+CPU 0
+random all elements match 272683166966
+max all elements match 1090938470400
+checked Q1 median Q3 (ms) 26.5467 27.7824 30.1444
+wrapping Q1 median Q3 (ms) 1.9811 2.0399 2.0855
+masked_checked Q1 median Q3 (ms) 2.3239 2.3676 2.5241
+masked_wrapping Q1 median Q3 (ms) 2.332 2.3955 2.499
+proved Q1 median Q3 (ms) 2.3224 2.3652 2.4842
+direct Q1 median Q3 (ms) 1.6248 1.6946 1.7865
+direct_checked Q1 median Q3 (ms) 21.7175 22.3382 24.2942
+direct_wrapping Q1 median Q3 (ms) 1.8439 1.9126 1.9874
+direct_masked Q1 median Q3 (ms) 2.1976 2.2575 2.3875
+invariant Q1 median Q3 (ms) 1.6756 1.707 1.8379
+direct_unproved Q1 median Q3 (ms) 1.6202 1.6679 1.7354
